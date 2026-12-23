@@ -25,9 +25,15 @@ back to `AGENTS.md`/`CLAUDE.md`, the global globs (`.kiro/rules/*.md`,
 ## Global skills
 
 `~/.agents/skills/` holds shared procedures: `dev-workflow` (router for any
-coding task), `spec-driven`, `dependency-triage`, `release` plus the installed
-third-party skills. Each skill is symlinked at `~/.kiro/skills/<name>` so Kiro
-and OpenCode load the same files.
+coding task), `spec-driven`, `contract-delivery`, `change-review`,
+`session-records`, `dependency-triage`, `release` and installed third-party
+skills. Kiro skills are made available through per-skill links at
+`~/.kiro/skills/<name>`; adding a skill to this repository does not create
+that link automatically.
+
+Conversational shortcuts such as `harness!` and `bank!` route through
+`~/.agents/triggers/README.md`. Read the router and the relevant skill when
+invoked; these shortcuts are not executable commands.
 
 ## Kiro → OpenCode tool name mapping
 

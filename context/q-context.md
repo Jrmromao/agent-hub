@@ -6,8 +6,9 @@ inclusion: always
 
 These rules apply to every project. Project-specific context (stack, domain,
 commands, business rules) lives in each repository's `.agents/` hub — read it
-first. If a project rule conflicts with this file, the project rule wins; if
-project-specific content ever appears here, move it to that project's hub.
+first. Project rules take precedence over these defaults when consistent with
+higher-priority instructions. Keep existing private archives in place; do not
+copy project facts or private records into this global context.
 
 ## Response Mode Tags
 
@@ -38,22 +39,38 @@ Before writing code, check for project-specific standards in this order:
 3. Legacy `.amazonq/rules/*` or `.cursor/rules/*` only if the project marks
    them canonical.
 
+Project context owns its facts, links, private record locations and extensions
+to shared workflows. Shared trigger routes live in `triggers/README.md`;
+their procedures live in the linked skills. Do not duplicate those procedures
+in a project context.
+
 Follow the project's package manager, patterns and commands. Say which
 standards you used ("using <project> standards" or "using Q-context
 defaults") when the project has none.
 
 ## Shared skills (procedures)
 
-Global skills live in `~/.agents/skills/` and are symlinked into
-`~/.kiro/skills/` for Kiro:
+Global skills live in `~/.agents/skills/`. Kiro needs a per-skill link in
+`~/.kiro/skills/` for each one:
 
 - `dev-workflow` — router for any coding task; start here.
 - `spec-driven` — features that need requirements, design and tasks.
+- `contract-delivery` — approved feature tasks and `harness!` delivery.
+- `change-review` — evidence-based review and `pr-ready!`.
+- `session-records` — private session, goals and learning records.
 - `dependency-triage` — Dependabot and dependency PRs.
 - `release` — release notes, highlights and tags.
 
 Project-local skills (for example `.agents/skills/db-ops/`) take precedence
 inside that repository.
+
+## Workflow triggers
+
+When a user invokes a bang trigger such as `harness!`, `pr-ready!` or
+`bank!`, read the shared `~/.agents/triggers/README.md` and the linked skill,
+then check the current project's rules. These are conversational shortcuts,
+not shell commands. If the router is not installed, say so and follow the
+project's own procedure rather than guessing its side effects.
 
 ## System Rules
 
